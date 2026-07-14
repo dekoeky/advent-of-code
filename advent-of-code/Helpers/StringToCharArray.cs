@@ -46,29 +46,29 @@ public static class StringToCharArray
 
             return data;
         }
+    }
 
-        private void GetSize(out int rows, out int cols)
-        {
-            rows = 1;
-            cols = 0;
+    public static void GetSize(ReadOnlySpan<char> input, out int rows, out int cols)
+    {
+        rows = 1;
+        cols = 0;
 
-            foreach (var ch in input)
-                if (ch is '\r' or '\n')
-                {
-                    // in case of CR LF, the LF is ignored
-                    if (cols == 0) continue;
+        foreach (var ch in input)
+            if (ch is '\r' or '\n')
+            {
+                // in case of CR LF, the LF is ignored
+                if (cols == 0) continue;
 
-                    // Increase the amount of rows, assuming each row has data
-                    rows++;
+                // Increase the amount of rows, assuming each row has data
+                rows++;
 
-                    // Reset the column count, to indicate a new line has just started.
-                    // The last row will indicate the column count
-                    cols = 0;
-                }
-                else
-                {
-                    cols++;
-                }
-        }
+                // Reset the column count, to indicate a new line has just started.
+                // The last row will indicate the column count
+                cols = 0;
+            }
+            else
+            {
+                cols++;
+            }
     }
 }
